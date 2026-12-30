@@ -8,6 +8,7 @@ import Pricing from './components/sections/Pricing';
 import Testimonials from './components/sections/Testimonials';
 import FAQ from './components/sections/FAQ';
 import CTASection from './components/sections/CTASection';
+import EcosystemProducts from './components/sections/EcosystemProducts';
 import Footer from './components/layout/Footer';
 import WhatsAppFloat from './components/ui/WhatsAppFloat';
 import ScrollProgress from './components/layout/ScrollProgress';
@@ -27,6 +28,7 @@ function App() {
         <Testimonials />
         <FAQ />
         <CTASection />
+        <EcosystemProducts />
       </main>
       <Footer />
       <WhatsAppFloat />

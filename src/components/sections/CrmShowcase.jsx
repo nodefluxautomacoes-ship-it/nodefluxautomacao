@@ -1,12 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   Check,
   ArrowRight,
+  Bot,
   MessageSquare,
-  Store,
-  KeyRound,
-  ExternalLink,
-  UtensilsCrossed,
+  TrendingUp,
+  Play,
   LayoutDashboard,
   MessageCircle,
   Zap,
@@ -18,14 +17,11 @@ import {
   Send,
   UserCheck,
   Network,
+  Clock,
+  CheckCircle2,
+  CalendarCheck,
+  XCircle,
 } from 'lucide-react';
-
-const demoStores = [
-  { name: 'Marmita Chef', url: 'https://marmitacheff.nodefluxlojas.com/' },
-  { name: 'Doceria Gourmet', url: 'https://docet.nodefluxlojas.com/' },
-  { name: 'Beauty Cosméticos', url: 'https://beautb.nodefluxlojas.com/' },
-  { name: 'Pet Shop Amigo', url: 'https://pets.nodefluxlojas.com/' },
-];
 
 const allCrmChannels = [
   { name: 'WhatsApp', icon: MessageCircle, color: 'text-[#25D366]' },
@@ -41,61 +37,244 @@ const allCrmChannels = [
   { name: 'HUB', icon: Network, color: 'text-[#00A859]' },
 ];
 
+const pipelineSteps = [
+  {
+    num: '01',
+    title: 'Captação Multicanal',
+    desc: 'Leads de WhatsApp, Instagram, Facebook, Telegram e WebChat caem em uma única caixa de entrada.',
+  },
+  {
+    num: '02',
+    title: 'Triagem & Qualificação IA em 3s',
+    desc: 'A IA entende texto e áudio, responde dúvidas, coleta dados essenciais e identifica prioridade.',
+  },
+  {
+    num: '03',
+    title: 'Gestão no Funil Kanban & Agenda',
+    desc: 'Cada oportunidade avança automaticamente de etapa com lembretes e agendamento confirmado.',
+  },
+  {
+    num: '04',
+    title: 'Fechamento & Pós-Venda',
+    desc: 'Sua equipe recebe o resumo pronto para fechar mais rápido e ativa follow-up automático.',
+  },
+];
+
 const CrmShowcase = () => {
-  const [activeTab, setActiveTab] = useState('crm');
-  const [lojasView, setLojasView] = useState('vitrine');
+  const [activeTab, setActiveTab] = useState('ia');
+  const tabRefs = useRef([]);
 
   const tabs = [
     {
-      id: 'crm',
-      label: 'CRM Omnichannel & IA 24/7',
+      id: 'ia',
+      label: 'Agente de IA 24/7 no WhatsApp',
+      icon: Bot,
+    },
+    {
+      id: 'multicanal',
+      label: 'CRM Multicanal & 11 Conexões',
       icon: MessageSquare,
     },
     {
-      id: 'lojas',
-      label: 'Node Flux Lojas + iFood',
-      icon: Store,
-    },
-    {
-      id: 'economia',
-      label: 'Parceira: Economia Digital',
-      icon: KeyRound,
+      id: 'produtividade',
+      label: 'Fluxos, Funil & Economia de Tempo',
+      icon: TrendingUp,
     },
   ];
 
+  const handleSelectTab = (id, idx) => {
+    setActiveTab(id);
+    const el = tabRefs.current[idx];
+    if (el && el.scrollIntoView) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+    }
+  };
+
   return (
-    <section id="sistemas" className="py-6 px-3 sm:px-6">
-      {/* Brand Soft Ice-Blue Rounded Container */}
-      <div className="bg-[#F5F8FF] border border-[#DCE7FE] rounded-[32px] sm:rounded-[44px] py-14 lg:py-20 px-6 sm:px-10 lg:px-16 max-w-[1400px] mx-auto">
+    <section id="crm" className="py-6 px-3 sm:px-6">
+      <div id="sistemas" className="bg-[#F5F8FF] border border-[#DCE7FE] rounded-[32px] sm:rounded-[44px] py-14 lg:py-20 px-6 sm:px-10 lg:px-16 max-w-[1400px] mx-auto">
         <div className="max-w-7xl mx-auto">
-          {/* Interactive Platform Switcher Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12">
-            {tabs.map((tab) => {
+          {/* Interactive Tablist - Single-row scrollable */}
+          <div
+            role="tablist"
+            aria-label="Recursos de Automação e CRM"
+            className="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto pb-2 mb-10 flex-nowrap"
+          >
+            {tabs.map((tab, idx) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
               return (
                 <button
                   key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-extrabold transition-all ${
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`crm-tab-${tab.id}`}
+                  aria-selected={isActive}
+                  onClick={() => handleSelectTab(tab.id, idx)}
+                  className={`relative flex-none inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-extrabold transition-colors whitespace-nowrap ${
                     isActive
-                      ? 'bg-[#0E43FB] text-white shadow-lg shadow-[#0E43FB]/25'
+                      ? 'bg-[#0E43FB] text-white shadow-lg shadow-[#0E43FB]/25 after:content-[""] after:absolute after:left-5 after:right-5 after:bottom-0 after:border-b-[3px] after:border-white/90'
                       : 'bg-white text-[#0F172A] hover:text-[#0E43FB] border border-[#D5E3FC]'
                   }`}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-4 h-4 shrink-0" />
                   <span>{tab.label}</span>
                 </button>
               );
             })}
           </div>
 
-          {/* TAB 1: CRM OMNICHANNEL & IA 24/7 (Default Tab with All 11 Connections) */}
-          {activeTab === 'crm' && (
+          {/* TAB 1: AGENTE DE IA 24/7 NO WHATSAPP */}
+          <div
+            role="tabpanel"
+            aria-labelledby="crm-tab-ia"
+            tabIndex={activeTab === 'ia' ? 0 : undefined}
+            hidden={activeTab !== 'ia'}
+          >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-6">
                 <div className="niotech-pill mb-4">
-                  <span>CRM Completo & Múltiplas Conexões</span>
+                  <span>Atendimento Inteligente 24/7</span>
+                  <span>🔥</span>
+                </div>
+
+                <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-display font-extrabold text-[#0F172A] leading-[1.15] mb-4">
+                  Seu WhatsApp Respondendo, Qualificando e Agendando Sozinho 24h!
+                </h2>
+
+                <p className="text-[#5B6576] text-sm sm:text-base leading-relaxed mb-6">
+                  Chega de perder vendas porque a equipe demorou para responder ou estava fora do expediente. O{' '}
+                  <strong className="text-[#0F172A]">Agente de IA Node Flux</strong> conversa com naturalidade em texto e áudio, qualifica cada lead, agenda horários automaticamente e entrega o resumo completo para o vendedor assumir na hora certa.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
+                  {[
+                    'Compreende Áudio e Texto Naturalmente',
+                    'Qualificação Automática de Leads',
+                    'Agendamento 24h com Lembretes',
+                    'Resumo Inteligente para Equipe Humana',
+                  ].map((benefit, i) => (
+                    <div key={i} className="flex items-center gap-2.5">
+                      <span className="w-6 h-6 rounded-full bg-[#00A859] text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <Check className="w-3.5 h-3.5 stroke-[3]" />
+                      </span>
+                      <span className="text-sm font-bold text-[#0F172A]">
+                        {benefit}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href="https://wa.me/message/6XUWA2H7KYNAO1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-[#0E43FB] hover:bg-[#0832C9] text-white font-bold text-sm sm:text-base px-8 py-4 rounded-full shadow-lg shadow-[#0E43FB]/25 transition-all"
+                  >
+                    <span>Testar IA no WhatsApp</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="https://youtu.be/gWiEFEQy8I0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-[#0F172A] font-bold text-sm px-6 py-4 rounded-full border border-[#0F172A]/20 transition-all"
+                  >
+                    <Play className="w-4 h-4 text-[#0E43FB] fill-current" />
+                    <span>Ver Vídeo Demonstrativo</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <div className="bg-white rounded-[32px] p-5 sm:p-6 border border-[#DCE7FE] shadow-[0_20px_60px_rgba(14,67,251,0.08)]">
+                  <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-9 h-9 rounded-full bg-[#E8F0FF] text-[#0E43FB] flex items-center justify-center">
+                        <Bot className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <p className="text-xs sm:text-sm font-extrabold text-[#0F172A]">
+                          Simulação Real • WhatsApp IA
+                        </p>
+                        <p className="text-[11px] font-bold text-[#007D44]">
+                          Online 24/7 • Tempo médio: 3 segundos
+                        </p>
+                      </div>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-[#E8FAF1] text-[#007D44] font-extrabold text-[11px]">
+                      22:48
+                    </span>
+                  </div>
+
+                  <div className="space-y-3 text-xs sm:text-[13px] mb-5">
+                    <div className="bg-[#F5F8FF] border border-[#DCE7FE] text-[#0F172A] rounded-2xl rounded-tl-none p-3.5 max-w-[88%]">
+                      Olá! Vi o anúncio de vocês. Vocês têm disponibilidade para orçamento e demonstração amanhã?
+                      <span className="block text-[10px] text-[#5B6576] mt-1">22:48 • Novo Lead</span>
+                    </div>
+
+                    <div className="bg-[#0E43FB] text-white rounded-2xl rounded-tr-none p-3.5 ml-auto max-w-[90%] shadow-sm">
+                      Olá! Que ótimo receber seu contato 😊 Para já adiantar sua apresentação: sua equipe hoje tem quantos atendentes no WhatsApp?
+                      <span className="block text-[10px] text-white/80 mt-1">22:48 • Agente IA Node Flux (3s)</span>
+                    </div>
+
+                    <div className="bg-[#F5F8FF] border border-[#DCE7FE] text-[#0F172A] rounded-2xl rounded-tl-none p-3.5 max-w-[85%]">
+                      Somos 5 pessoas no comercial e perdemos muitas mensagens fora do horário.
+                      <span className="block text-[10px] text-[#5B6576] mt-1">22:49 • Cliente</span>
+                    </div>
+
+                    <div className="bg-[#E8FAF1] border border-[#A7EBC8] text-[#0F172A] rounded-2xl p-3.5 max-w-[94%] flex items-start gap-2.5">
+                      <CalendarCheck className="w-4 h-4 text-[#007D44] shrink-0 mt-0.5" />
+                      <div>
+                        <p className="font-bold">
+                          Perfeito! Tenho horário amanhã às 10:00 ou às 15:00 com nosso especialista.
+                        </p>
+                        <p className="text-[11px] text-[#007D44] font-semibold mt-1">
+                          Lead qualificado e lembrete automático ativado no CRM ✓
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* CRM Kanban Move Indicator */}
+                  <div className="p-3.5 rounded-2xl bg-[#F5F8FF] border border-[#DCE7FE]">
+                    <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#0E43FB] mb-2">
+                      Movimentação Automática no Funil Kanban:
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                      <span className="px-2.5 py-1 rounded-full bg-white border border-[#DCE7FE] text-[#5B6576]">
+                        Novo Contato
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#0E43FB]" />
+                      <span className="px-2.5 py-1 rounded-full bg-[#E8F0FF] text-[#0E43FB]">
+                        Qualificado pela IA
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#00A859]" />
+                      <span className="px-2.5 py-1 rounded-full bg-[#00A859] text-white inline-flex items-center gap-1">
+                        <CheckCircle2 className="w-3 h-3" /> Reunião Agendada
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* TAB 2: CRM MULTICANAL & 11 CONEXÕES */}
+          <div
+            role="tabpanel"
+            aria-labelledby="crm-tab-multicanal"
+            tabIndex={activeTab === 'multicanal' ? 0 : undefined}
+            hidden={activeTab !== 'multicanal'}
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-6">
+                <div className="niotech-pill mb-4">
+                  <span>CRM Completo &amp; Múltiplas Conexões</span>
                   <span>🔥</span>
                 </div>
 
@@ -104,13 +283,14 @@ const CrmShowcase = () => {
                 </h2>
 
                 <p className="text-[#5B6576] text-sm sm:text-base leading-relaxed mb-6">
-                  Chega de perder mensagens em vários celulares ou abas diferentes. Nosso <strong className="text-[#0F172A]">CRM Node Flux</strong> centraliza todas as suas conexões com vários atendentes simultâneos, Funil Kanban e <strong className="text-[#0F172A]">Inteligência Artificial respondendo 24h</strong>.
+                  Chega de perder mensagens em vários celulares ou abas diferentes. Nosso{' '}
+                  <strong className="text-[#0F172A]">CRM Node Flux</strong> centraliza todas as suas conexões com vários atendentes simultâneos, setores, etiquetas e Funil Kanban em uma única tela.
                 </p>
 
-                {/* All 11 Connections Box (Exact match to the CRM Connections Menu) */}
+                {/* All 11 Connections Box */}
                 <div className="bg-white rounded-3xl p-5 border border-[#DCE7FE] shadow-sm mb-7">
                   <p className="text-xs font-extrabold uppercase tracking-wider text-[#0E43FB] mb-3">
-                    Todas as conexões disponíveis no nosso CRM:
+                    Todas as 11 conexões disponíveis no nosso CRM:
                   </p>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                     {allCrmChannels.map((ch, idx) => {
@@ -128,24 +308,6 @@ const CrmShowcase = () => {
                       );
                     })}
                   </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-7">
-                  {[
-                    'Agentes de IA Humanizados 24/7',
-                    'Vários Atendentes no Mesmo Número',
-                    'Funil Kanban & Etiquetas',
-                    'Agendamento para Clínicas',
-                  ].map((benefit, i) => (
-                    <div key={i} className="flex items-center gap-2.5">
-                      <span className="w-6 h-6 rounded-full bg-[#00A859] text-white flex items-center justify-center shrink-0 shadow-sm">
-                        <Check className="w-3.5 h-3.5 stroke-[3]" />
-                      </span>
-                      <span className="text-sm font-bold text-[#0F172A]">
-                        {benefit}
-                      </span>
-                    </div>
-                  ))}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
@@ -188,194 +350,50 @@ const CrmShowcase = () => {
                     />
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#0F172A] px-2">
-                    <span>✓ WhatsApp, WhatsMeow & Oficial</span>
-                    <span>✓ Instagram, Facebook & Telegram</span>
-                    <span className="text-[#007D44]">✓ ConectHUB 360 & WebChat</span>
+                    <span>✓ WhatsApp, WhatsMeow &amp; Oficial</span>
+                    <span>✓ Instagram, Facebook &amp; Telegram</span>
+                    <span className="text-[#007D44]">✓ ConectHUB 360 &amp; WebChat</span>
                   </div>
                 </div>
               </div>
             </div>
-          )}
+          </div>
 
-          {/* TAB 2: NODE FLUX LOJAS + IFOOD */}
-          {activeTab === 'lojas' && (
+          {/* TAB 3: FLUXOS, FUNIL & ECONOMIA DE TEMPO */}
+          <div
+            role="tabpanel"
+            aria-labelledby="crm-tab-produtividade"
+            tabIndex={activeTab === 'produtividade' ? 0 : undefined}
+            hidden={activeTab !== 'produtividade'}
+          >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-6">
                 <div className="niotech-pill mb-4">
-                  <span>Destaque Node Flux Lojas</span>
+                  <span>Mais Vendas &amp; Menos Retrabalho</span>
                   <span>🔥</span>
                 </div>
 
-                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-display font-extrabold text-[#0F172A] leading-[1.15] mb-5">
-                  Tenha Seu Cardápio e Catálogo Próprio Integrado ao iFood!
+                <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-display font-extrabold text-[#0F172A] leading-[1.15] mb-4">
+                  Elimine Gargalos com Fluxos Automáticos e Funil Organizado!
                 </h2>
 
-                <p className="text-[#5B6576] text-base leading-relaxed mb-7">
-                  Ideal para restaurantes, lanchonetes, pizzarias, açaiterias, pet shops e lojas em geral. Seu cliente faz o pedido pelo link sem baixar nada, e você recebe pedidos do{' '}
-                  <strong className="text-[#0F172A]">iFood + Catálogo Próprio</strong> na mesma tela com{' '}
-                  <strong className="text-[#007D44]">0% de comissão</strong>.
+                <p className="text-[#5B6576] text-sm sm:text-base leading-relaxed mb-6">
+                  Sua equipe para de perder horas com perguntas repetitivas e passa a focar apenas em fechar negócios. Combine{' '}
+                  <strong className="text-[#0F172A]">follow-up automático</strong>, distribuição inteligente de leads, relatórios de conversão e integrações via API/Webhooks.
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
                   {[
-                    'Integração Oficial iFood',
-                    '0% Taxa no Catálogo Próprio',
-                    'Frete Automático por KM/Bairro',
-                    '30 Dias Grátis Para Testar',
+                    'Follow-up Automático de Orçamentos',
+                    'Distribuição Inteligente por Setor',
+                    'Relatórios de Tempo e Conversão',
+                    'API Aberta, Webhooks & n8n',
                   ].map((benefit, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                      <span className="w-7 h-7 rounded-full bg-[#00A859] text-white flex items-center justify-center shrink-0 shadow-sm">
-                        <Check className="w-4 h-4 stroke-[3]" />
+                    <div key={i} className="flex items-center gap-2.5">
+                      <span className="w-6 h-6 rounded-full bg-[#00A859] text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <Check className="w-3.5 h-3.5 stroke-[3]" />
                       </span>
-                      <span className="text-sm sm:text-base font-bold text-[#0F172A]">
-                        {benefit}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mb-7">
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#0E43FB] mb-2.5">
-                    Teste uma loja demonstrativa ao vivo:
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {demoStores.map((store) => (
-                      <a
-                        key={store.name}
-                        href={store.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-[#0E43FB] text-[#0F172A] hover:text-white border border-[#D5E3FC] text-xs font-bold transition-all shadow-sm"
-                      >
-                        <span>{store.name}</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href="https://nodefluxlojas.com/conheca/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#0E43FB] hover:bg-[#0832C9] text-white font-bold text-sm sm:text-base px-8 py-4 rounded-full shadow-lg shadow-[#0E43FB]/25 transition-all"
-                  >
-                    <span>Criar Minha Loja Grátis</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                  <a
-                    href="https://nodefluxlojas.com/login"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-[#0F172A] font-bold text-sm px-6 py-4 rounded-full border border-[#0F172A]/20 transition-all"
-                  >
-                    <span>Login do Lojista</span>
-                  </a>
-                </div>
-              </div>
-
-              <div className="lg:col-span-6">
-                <div className="bg-white rounded-[32px] p-5 sm:p-6 border border-[#DCE7FE] shadow-[0_20px_60px_rgba(14,67,251,0.08)]">
-                  <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
-                    <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-1 rounded-full bg-[#EA1D2C]/10 text-[#EA1D2C] font-extrabold text-xs flex items-center gap-1">
-                        <UtensilsCrossed className="w-3 h-3" /> iFood
-                      </span>
-                      <span className="text-xs font-bold text-[#5B6576]">+</span>
-                      <span className="px-2.5 py-1 rounded-full bg-[#E8F0FF] text-[#0E43FB] font-extrabold text-xs">
-                        Node Flux Lojas
-                      </span>
-                    </div>
-
-                    <div className="inline-flex rounded-full bg-[#F5F8FF] p-1 border border-[#DCE7FE]">
-                      <button
-                        onClick={() => setLojasView('vitrine')}
-                        className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
-                          lojasView === 'vitrine'
-                            ? 'bg-[#0E43FB] text-white'
-                            : 'text-[#0F172A]'
-                        }`}
-                      >
-                        Vitrine Cliente
-                      </button>
-                      <button
-                        onClick={() => setLojasView('painel')}
-                        className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
-                          lojasView === 'painel'
-                            ? 'bg-[#0E43FB] text-white'
-                            : 'text-[#0F172A]'
-                        }`}
-                      >
-                        Painel Gestor
-                      </button>
-                    </div>
-                  </div>
-
-                  <div className="rounded-2xl overflow-hidden border border-slate-100 bg-[#F5F8FF] mb-4">
-                    <img
-                      src={
-                        lojasView === 'vitrine'
-                          ? '/assets/lojas-cardapio-cliente.png'
-                          : '/assets/lojas-painel-admin.png'
-                      }
-                      alt="Node Flux Lojas e Integração iFood"
-                      className="w-full h-[270px] sm:h-[310px] object-cover object-top"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="p-3 rounded-2xl bg-[#F5F8FF] border border-[#DCE7FE]">
-                      <span className="text-[11px] font-bold text-[#EA1D2C] block">
-                        Pedido #4892 • iFood
-                      </span>
-                      <span className="text-xs font-extrabold text-[#0F172A]">
-                        Sincronizado na Cozinha
-                      </span>
-                    </div>
-                    <div className="p-3 rounded-2xl bg-[#E8FAF1] border border-[#A7EBC8]">
-                      <span className="text-[11px] font-bold text-[#007D44] block">
-                        Pedido #4893 • Catálogo
-                      </span>
-                      <span className="text-xs font-extrabold text-[#0F172A]">
-                        PIX Aprovado • 0% Taxa
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* TAB 3: LOJA PARCEIRA ECONOMIA DIGITAL */}
-          {activeTab === 'economia' && (
-            <div id="licencas" className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-6">
-                <div className="niotech-pill mb-4">
-                  <span>Parceira Oficial Node Flux</span>
-                  <span>🔥</span>
-                </div>
-
-                <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-display font-extrabold text-[#0F172A] leading-[1.15] mb-5">
-                  Loja Economia Digital: Licenças Originais e IA no PIX!
-                </h2>
-
-                <p className="text-[#5B6576] text-base leading-relaxed mb-7">
-                  Equipe os computadores da sua empresa, clínica ou escritório com softwares originais, ferramentas de Inteligência Artificial e automação com entrega imediata e suporte no WhatsApp.
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                  {[
-                    'Windows 10/11 Pro & Office 365',
-                    'ChatGPT Plus, Canva Pro & IA',
-                    'Automações n8n & Produtividade',
-                    'Envio Imediato & Desconto no PIX',
-                  ].map((benefit, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                      <span className="w-7 h-7 rounded-full bg-[#00A859] text-white flex items-center justify-center shrink-0 shadow-sm">
-                        <Check className="w-4 h-4 stroke-[3]" />
-                      </span>
-                      <span className="text-sm sm:text-base font-bold text-[#0F172A]">
+                      <span className="text-sm font-bold text-[#0F172A]">
                         {benefit}
                       </span>
                     </div>
@@ -383,60 +401,73 @@ const CrmShowcase = () => {
                 </div>
 
                 <a
-                  href="https://economiadigital.shop/"
+                  href="https://wa.me/message/6XUWA2H7KYNAO1"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-[#0E43FB] hover:bg-[#0832C9] text-white font-bold text-sm sm:text-base px-8 py-4 rounded-full shadow-lg shadow-[#0E43FB]/25 transition-all"
                 >
-                  <span>Acessar economiadigital.shop</span>
-                  <ExternalLink className="w-4 h-4" />
+                  <span>Falar com Especialista</span>
+                  <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
 
               <div className="lg:col-span-6">
-                <a
-                  href="https://economiadigital.shop/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block bg-white rounded-[32px] p-6 border border-[#DCE7FE] shadow-[0_20px_60px_rgba(14,67,251,0.08)] hover:border-[#0E43FB]/40 transition-all group"
-                >
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <img
-                        src="/assets/economia-digital-logo.jpg"
-                        alt="Economia Digital"
-                        className="w-12 h-12 rounded-2xl object-cover border border-slate-200"
-                      />
-                      <div>
-                        <h3 className="text-base font-display font-extrabold text-[#0F172A]">
-                          ECONOMIA DIGITAL
-                        </h3>
-                        <p className="text-xs text-[#007D44] font-bold">
-                          Parceira Verificada • economiadigital.shop
-                        </p>
-                      </div>
-                    </div>
-                    <span className="px-3 py-1 rounded-full bg-[#E8FAF1] text-[#007D44] font-extrabold text-xs">
-                      100% PIX
+                <div className="bg-white rounded-[32px] p-5 sm:p-6 border border-[#DCE7FE] shadow-[0_20px_60px_rgba(14,67,251,0.08)]">
+                  <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                    <span className="text-xs sm:text-sm font-extrabold text-[#0F172A]">
+                      Pipeline Automático de Conversão &amp; ROI
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-[#E8F0FF] text-[#0E43FB] font-extrabold text-[11px]">
+                      Fluxo Contínuo
                     </span>
                   </div>
 
-                  <div className="rounded-2xl overflow-hidden mb-4 border border-slate-100">
-                    <img
-                      src="/assets/economia-digital-banner.jpg"
-                      alt="Banner Loja Economia Digital"
-                      className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
+                  <div className="space-y-2.5 mb-5">
+                    {pipelineSteps.map((st) => (
+                      <div
+                        key={st.num}
+                        className="flex items-start gap-3 p-3 rounded-2xl bg-[#F5F8FF] border border-[#DCE7FE]"
+                      >
+                        <span className="w-8 h-8 rounded-xl bg-[#0E43FB] text-white font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+                          {st.num}
+                        </span>
+                        <div>
+                          <p className="text-xs sm:text-sm font-extrabold text-[#0F172A]">
+                            {st.title}
+                          </p>
+                          <p className="text-[11px] sm:text-xs text-[#5B6576] leading-relaxed">
+                            {st.desc}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
 
-                  <div className="flex items-center justify-between text-xs font-extrabold text-[#0E43FB]">
-                    <span>Clique para ver o catálogo de licenças com desconto</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  {/* Before vs After Comparison */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                      <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#5B6576] mb-1">
+                        <XCircle className="w-4 h-4 text-rose-500 shrink-0" />
+                        <span>Sem Automação</span>
+                      </div>
+                      <p className="text-[11px] text-[#5B6576] leading-relaxed">
+                        Horas de espera, conversas espalhadas em vários celulares e leads perdidos fora do horário.
+                      </p>
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-[#E8FAF1] border border-[#A7EBC8]">
+                      <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#007D44] mb-1">
+                        <Clock className="w-4 h-4 text-[#00A859] shrink-0" />
+                        <span>Com Node Flux</span>
+                      </div>
+                      <p className="text-[11px] text-[#0F172A] leading-relaxed font-medium">
+                        Atendimento 24/7 em segundos, histórico centralizado e funil organizado pronto para escalar.
+                      </p>
+                    </div>
                   </div>
-                </a>
+                </div>
               </div>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </section>

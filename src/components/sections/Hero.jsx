@@ -3,12 +3,13 @@ import {
   ArrowRight,
   Play,
   Star,
-  CheckCircle2,
+  Bot,
+  LayoutDashboard,
+  CalendarCheck,
   MessageSquare,
-  Store,
-  KeyRound,
   TrendingUp,
   Zap,
+  CheckCircle2,
 } from 'lucide-react';
 
 const Hero = () => {
@@ -32,27 +33,26 @@ const Hero = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             {/* Left Column: Copy, Double Badge, Buttons & Customer Rating */}
             <div className="lg:col-span-7 text-left z-10">
-              {/* Double Pill Badge: [ Tudo em 1! ] CRM WhatsApp, Lojas & Licenças 🔥 */}
-              <div className="inline-flex items-center gap-3 p-1.5 pr-4 rounded-full bg-[#DCE8FF]/90 border border-[#C4D8FF] mb-6 shadow-sm">
-                <span className="bg-white text-[#0F172A] font-extrabold text-xs px-3.5 py-1.5 rounded-full shadow-sm">
-                  Tudo em 1!
+              {/* Double Pill Badge: [ IA 24/7 + CRM ] Automação de WhatsApp & CRM Multicanal 🔥 */}
+              <div className="inline-flex items-center gap-2.5 p-1.5 pr-3.5 rounded-full bg-[#DCE8FF]/90 border border-[#C4D8FF] mb-6 shadow-sm max-w-full">
+                <span className="bg-white text-[#0F172A] font-extrabold text-[11px] sm:text-xs px-3 py-1.5 rounded-full shadow-sm whitespace-nowrap shrink-0">
+                  IA 24/7 + CRM
                 </span>
-                <span className="text-xs sm:text-sm font-bold text-[#0E43FB] flex items-center gap-1.5">
-                  CRM de WhatsApp com IA, Lojas & Licenças <span>🔥</span>
+                <span className="text-[11px] sm:text-sm font-bold text-[#0E43FB] flex items-center gap-1 leading-tight">
+                  Automação de WhatsApp &amp; CRM <span aria-hidden="true">🔥</span>
                 </span>
               </div>
 
-              {/* H1 Headline - Frase Principal em Destaque */}
+              {/* H1 Headline - Foco Absoluto em Automação WhatsApp com IA & CRM */}
               <h1 className="text-3xl sm:text-5xl lg:text-[48px] font-display font-extrabold tracking-tight text-[#0F172A] leading-[1.15] mb-5">
-                Atenda e venda no piloto automático 24h pelo WhatsApp com Inteligência Artificial.
+                Atenda, qualifique e venda 24/7 no WhatsApp com Inteligência Artificial e CRM Integrado.
               </h1>
 
-              {/* Texto embaixo (Catálogo iFood + Economia Digital + CRM Multicanal) */}
+              {/* Subtítulo Focado em IA 24/7, Qualificação, Agendamentos e Funil */}
               <p className="text-base sm:text-lg text-[#5B6576] mb-6 max-w-2xl leading-relaxed font-normal">
-                Receba pedidos do seu catálogo próprio integrado ao{' '}
-                <strong className="text-[#0F172A] font-bold">iFood com 0% de comissão</strong>, equipe sua empresa com licenças originais na{' '}
-                <strong className="text-[#0F172A] font-bold">Economia Digital</strong> e organize toda a sua equipe no nosso{' '}
-                <strong className="text-[#0F172A] font-bold">CRM Multicanal</strong> (WhatsApp, WhatsMeow, WhatsApp Oficial, Instagram, Facebook, Telegram, WebChat e ConectHUB 360).
+                Responda clientes em segundos dia e noite, qualifique leads automaticamente, faça agendamentos sem esforço manual e organize toda a sua equipe no mesmo número com{' '}
+                <strong className="text-[#0F172A] font-bold">Funil Kanban</strong> e{' '}
+                <strong className="text-[#0F172A] font-bold">11 canais conectados</strong>.
               </p>
 
               {/* CRM Connections Mini-Strip */}
@@ -79,65 +79,61 @@ const Hero = () => {
                 ))}
               </div>
 
-              {/* Ecosystem Quick Pills (Discreet & Actionable) */}
+              {/* Quick Benefit Pills (100% Automação & CRM) */}
               <div className="flex flex-wrap items-center gap-2.5 mb-8">
                 <a
-                  href="#sistemas"
+                  href="#crm"
                   className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white border border-[#D5E3FC] text-xs font-bold text-[#0F172A] shadow-sm transition-all"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 text-[#0E43FB]" />
-                  <span>CRM WhatsApp + IA 24h</span>
+                  <Bot className="w-3.5 h-3.5 text-[#0E43FB]" />
+                  <span>Atendimento &amp; Qualificação IA 24/7</span>
                 </a>
                 <a
-                  href="https://nodefluxlojas.com/conheca/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#crm"
                   className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white border border-[#D5E3FC] text-xs font-bold text-[#0F172A] shadow-sm transition-all"
                 >
-                  <Store className="w-3.5 h-3.5 text-[#0E43FB]" />
-                  <span>Node Flux Lojas + iFood (30 Dias Grátis)</span>
+                  <LayoutDashboard className="w-3.5 h-3.5 text-[#0E43FB]" />
+                  <span>Vários Atendentes + Funil Kanban</span>
                 </a>
                 <a
-                  href="https://economiadigital.shop/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#solucoes"
                   className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 hover:bg-white border border-[#BCEFD5] text-xs font-bold text-[#0F172A] shadow-sm transition-all"
                 >
-                  <KeyRound className="w-3.5 h-3.5 text-[#00A859]" />
-                  <span>Parceira: Economia Digital (Licenças no PIX)</span>
+                  <CalendarCheck className="w-3.5 h-3.5 text-[#00A859]" />
+                  <span>Agendamentos &amp; Follow-up Automático</span>
                 </a>
               </div>
 
               {/* Dual Pill CTA Buttons */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
-                <a
-                  href="#vitrine"
-                  className="inline-flex items-center justify-center gap-2.5 bg-[#0E43FB] hover:bg-[#0832C9] text-white font-bold text-base px-8 py-4 rounded-full shadow-lg shadow-[#0E43FB]/30 transition-all hover:-translate-y-0.5"
-                >
-                  <span>Começar Agora</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 mb-10">
                 <a
                   href="https://wa.me/message/6XUWA2H7KYNAO1"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 bg-transparent hover:bg-white/70 text-[#0F172A] font-bold text-base px-8 py-4 rounded-full border border-[#0F172A]/30 hover:border-[#0E43FB] hover:text-[#0E43FB] transition-all"
+                  className="inline-flex items-center justify-center gap-2 bg-[#0E43FB] hover:bg-[#0832C9] text-white font-bold text-sm sm:text-[15px] px-6 py-3.5 rounded-full shadow-lg shadow-[#0E43FB]/30 transition-all hover:-translate-y-0.5 whitespace-nowrap"
                 >
-                  <span>Falar no WhatsApp</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>Agendar Demonstração</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </a>
+
+                <a
+                  href="#planos"
+                  className="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-white/70 text-[#0F172A] font-bold text-sm sm:text-[15px] px-6 py-3.5 rounded-full border border-[#0F172A]/30 hover:border-[#0E43FB] hover:text-[#0E43FB] transition-all whitespace-nowrap"
+                >
+                  <span>Conhecer o CRM &amp; Planos</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </a>
 
                 <a
                   href="https://youtu.be/gWiEFEQy8I0"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 text-[#0F172A] hover:text-[#0E43FB] font-bold text-sm px-4 py-3.5 rounded-full transition-colors"
+                  className="inline-flex items-center justify-center gap-2 text-[#0F172A] hover:text-[#0E43FB] font-bold text-sm px-3 py-2.5 rounded-full transition-colors whitespace-nowrap"
                 >
-                  <span className="w-9 h-9 rounded-full bg-white shadow-md flex items-center justify-center text-[#0E43FB]">
+                  <span className="w-9 h-9 rounded-full bg-white shadow-md flex items-center justify-center text-[#0E43FB] shrink-0">
                     <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
                   </span>
-                  <span>Ver Vídeo</span>
+                  <span>Ver na Prática</span>
                 </a>
               </div>
 
@@ -213,7 +209,7 @@ const Hero = () => {
                   <span className="text-[11px] font-bold text-[#0F172A]">09:41</span>
                   <div className="w-16 h-4 rounded-full bg-[#0F172A]" />
                   <span className="text-[10px] font-bold text-[#007D44] bg-[#E8FAF1] px-2 py-0.5 rounded-full">
-                    IA Online
+                    IA Ativa 24/7
                   </span>
                 </div>
 
@@ -222,13 +218,13 @@ const Hero = () => {
                   <div className="flex items-center justify-between mb-2">
                     <div>
                       <p className="text-[11px] text-[#5B6576] font-medium">
-                        Painel Unificado Node Flux
+                        CRM &amp; Automação Node Flux
                       </p>
-                      <p className="text-2xl font-display font-extrabold text-[#0F172A]">
-                        R$ 18.490,00
+                      <p className="text-xl sm:text-2xl font-display font-extrabold text-[#0F172A] leading-tight">
+                        +184 Leads Qualificados
                       </p>
                     </div>
-                    <div className="w-9 h-9 rounded-full bg-[#E8F0FF] text-[#0E43FB] flex items-center justify-center font-bold text-xs">
+                    <div className="w-9 h-9 rounded-full bg-[#E8F0FF] text-[#0E43FB] flex items-center justify-center font-bold text-xs shrink-0">
                       <TrendingUp className="w-4 h-4" />
                     </div>
                   </div>
@@ -236,18 +232,16 @@ const Hero = () => {
                   {/* Brand Action Pills (Logo Blue + Logo Green) */}
                   <div className="grid grid-cols-2 gap-2 mt-2">
                     <a
-                      href="#sistemas"
+                      href="#crm"
                       className="py-2 px-3 rounded-full bg-[#E8F0FF] hover:bg-[#0E43FB] text-[#0E43FB] hover:text-white font-extrabold text-[11px] flex items-center justify-center gap-1 shadow-sm transition-colors"
                     >
-                      <Zap className="w-3 h-3" /> WhatsApp IA
+                      <Zap className="w-3 h-3" /> Agente IA 24h
                     </a>
                     <a
-                      href="https://nodefluxlojas.com/conheca/"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href="#crm"
                       className="py-2 px-3 rounded-full bg-[#2FE48E] hover:bg-[#1FD67E] text-[#0F172A] font-extrabold text-[11px] flex items-center justify-center gap-1 shadow-sm transition-colors"
                     >
-                      <Store className="w-3 h-3" /> Catálogo 0% Taxa
+                      <LayoutDashboard className="w-3 h-3" /> Funil Kanban
                     </a>
                   </div>
                 </div>
@@ -255,15 +249,15 @@ const Hero = () => {
                 {/* Blue-to-Green Logo Gradient Promo Banner inside Phone */}
                 <div className="bg-gradient-to-r from-[#0E43FB] to-[#008248] rounded-2xl p-3.5 text-white mb-3 shadow-md shadow-[#0E43FB]/20">
                   <p className="text-xs font-extrabold leading-snug mb-1">
-                    Integre iFood + Catálogo Próprio e Economize até 27%
+                    Resposta em 3 Segundos + Equipe Inteira no Mesmo WhatsApp
                   </p>
                   <a
-                    href="https://nodefluxlojas.com/conheca/"
+                    href="https://wa.me/message/6XUWA2H7KYNAO1"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[11px] text-white/95 underline font-semibold inline-flex items-center gap-1"
                   >
-                    Testar 30 dias grátis <ArrowRight className="w-3 h-3" />
+                    Testar demonstração no WhatsApp <ArrowRight className="w-3 h-3" />
                   </a>
                 </div>
 
@@ -271,7 +265,7 @@ const Hero = () => {
                 <div className="px-1">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-extrabold text-[#0F172A]">
-                      Atendimentos & Pedidos
+                      Fluxo de Atendimento &amp; Funil
                     </span>
                     <span className="text-[10px] font-bold text-[#0E43FB]">
                       Ao Vivo
@@ -281,67 +275,60 @@ const Hero = () => {
                   <div className="space-y-2">
                     <div className="flex items-center justify-between p-2 rounded-xl bg-[#F5F8FF] border border-[#DCE7FE]">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-[#E8F0FF] text-[#0E43FB] flex items-center justify-center">
-                          <MessageSquare className="w-3.5 h-3.5" />
+                        <div className="w-8 h-8 rounded-full bg-[#E8F0FF] text-[#0E43FB] flex items-center justify-center shrink-0">
+                          <Bot className="w-3.5 h-3.5" />
                         </div>
                         <div>
                           <p className="text-[11px] font-bold text-[#0F172A]">
-                            Agendamento IA WhatsApp
+                            Qualificação Automática IA
                           </p>
                           <p className="text-[10px] text-[#5B6576]">
-                            Clínica Odonto • Confirmado
+                            Novo lead enviado ao Funil Comercial
                           </p>
                         </div>
                       </div>
-                      <span className="text-[11px] font-extrabold text-[#007D44]">
-                        +R$ 350
+                      <span className="text-[11px] font-extrabold text-[#0E43FB] shrink-0">
+                        3s
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between p-2 rounded-xl bg-[#F5F8FF] border border-[#DCE7FE]">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-[#E8FAF1] text-[#007D44] flex items-center justify-center">
-                          <Store className="w-3.5 h-3.5" />
+                        <div className="w-8 h-8 rounded-full bg-[#E8FAF1] text-[#007D44] flex items-center justify-center shrink-0">
+                          <CalendarCheck className="w-3.5 h-3.5" />
                         </div>
                         <div>
                           <p className="text-[11px] font-bold text-[#0F172A]">
-                            Pedido #4892 • Lojas/iFood
+                            Agendamento Confirmado 24h
                           </p>
                           <p className="text-[10px] text-[#5B6576]">
-                            0% Comissão • PIX Aprovado
+                            Horário reservado + lembrete ativo
                           </p>
                         </div>
                       </div>
-                      <span className="text-[11px] font-extrabold text-[#007D44]">
-                        +R$ 142
+                      <span className="text-[10px] font-extrabold text-[#007D44] shrink-0">
+                        IA 24/7
                       </span>
                     </div>
 
-                    <a
-                      href="https://economiadigital.shop/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-between p-2 rounded-xl bg-[#E8FAF1]/80 border border-[#A7EBC8] hover:bg-[#E8FAF1] transition-colors"
-                    >
+                    <div className="flex items-center justify-between p-2 rounded-xl bg-[#E8FAF1]/80 border border-[#A7EBC8]">
                       <div className="flex items-center gap-2.5">
-                        <img
-                          src="/assets/economia-digital-logo.jpg"
-                          alt="Economia Digital"
-                          className="w-8 h-8 rounded-full object-cover"
-                        />
+                        <div className="w-8 h-8 rounded-full bg-[#00A859] text-white flex items-center justify-center shrink-0">
+                          <CheckCircle2 className="w-4 h-4" />
+                        </div>
                         <div>
                           <p className="text-[11px] font-bold text-[#0F172A]">
-                            Economia Digital • PIX
+                            Venda Fechada no Kanban
                           </p>
                           <p className="text-[10px] text-[#007D44] font-semibold">
-                            Windows 11 + Office + IA
+                            Transbordo IA → Consultor Comercial
                           </p>
                         </div>
                       </div>
-                      <span className="text-[10px] font-extrabold text-[#0E43FB]">
-                        Ver Loja →
+                      <span className="text-[11px] font-extrabold text-[#007D44] shrink-0">
+                        +R$ 1.850
                       </span>
-                    </a>
+                    </div>
                   </div>
                 </div>
               </div>

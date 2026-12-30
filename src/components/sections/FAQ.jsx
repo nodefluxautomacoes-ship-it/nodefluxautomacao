@@ -1,22 +1,22 @@
 import React, { useState } from 'react';
-import { ChevronsRight, Store, KeyRound, MessageSquare, CheckCircle2 } from 'lucide-react';
+import { ChevronsRight } from 'lucide-react';
 
 const faqs = [
   {
-    q: 'Como funciona a integração do Node Flux Lojas com o iFood?',
-    a: 'Você conecta sua conta iFood ao painel Node Flux Lojas em poucos cliques. Assim, todos os pedidos do iFood e do seu cardápio digital próprio chegam na mesma tela, com aviso sonoro, impressão automática e 0% de comissão nas vendas pelo seu link.',
-  },
-  {
-    q: 'Preciso pagar comissão por venda no meu catálogo próprio?',
-    a: 'Não! Diferente dos marketplaces tradicionais, no Node Flux Lojas o lucro é 100% seu. Você paga apenas uma assinatura mensal fixa e pode testar gratuitamente por 30 dias.',
-  },
-  {
-    q: 'As licenças da loja parceira Economia Digital são originais?',
-    a: 'Sim! A Economia Digital (economiadigital.shop) fornece licenças auditadas de Windows 10/11 Pro, Pacote Office 365, ferramentas de IA e automações n8n com pagamento via PIX, envio imediato e suporte humano no WhatsApp.',
-  },
-  {
     q: 'Posso usar meu número atual de WhatsApp no CRM com IA?',
-    a: 'Com certeza! Você conecta seu número atual lendo o QR Code ou via API Oficial da Meta, mantendo todo o seu histórico e colocando vários atendentes + Inteligência Artificial 24/7 no mesmo número.',
+    a: 'Sim! Você pode conectar seu número atual via QR Code (WhatsApp / WhatsMeow) ou pela API Oficial da Meta, mantendo seu histórico e colocando vários atendentes + Inteligência Artificial 24/7 no mesmo número.',
+  },
+  {
+    q: 'Como funciona o treinamento da IA e a transferência para humano?',
+    a: 'Configuramos o Agente de IA com os serviços, dúvidas frequentes, regras de qualificação e horários da sua empresa. Quando o cliente solicita atenção especial ou está pronto para fechar, a IA transfere para sua equipe com o resumo completo da conversa.',
+  },
+  {
+    q: 'Quantos atendentes e quais canais posso conectar no CRM?',
+    a: 'Você pode distribuir atendimentos entre vários atendentes e setores no mesmo painel, integrando até 11 conexões: WhatsApp, WhatsMeow, WhatsApp Oficial, Facebook, Instagram, ConectHUB 360, HUB de Conexões, Telegram Bot (@BotFather), Telegram pessoal (MTProto), WebChat e HUB.',
+  },
+  {
+    q: 'Como funcionam o Funil Kanban, agendamentos e lembretes automáticos?',
+    a: 'Cada contato entra automaticamente no seu funil visual, onde sua equipe acompanha etapas de negociação, etiquetas e histórico. Já a IA agenda consultas, reuniões ou visitas 24h e dispara lembretes automáticos no WhatsApp para reduzir faltas.',
   },
 ];
 
@@ -37,7 +37,7 @@ const FAQ = () => {
               Perguntas Frequentes
             </h2>
             <p className="text-sm sm:text-base text-[#5B6576] mb-8 leading-relaxed">
-              Tire suas dúvidas sobre nossas automações com IA no WhatsApp, o catálogo Node Flux Lojas integrado ao iFood e as licenças da Economia Digital.
+              Tire suas dúvidas sobre nossa Automação de WhatsApp com IA 24/7, conexões disponíveis, Funil Kanban e implantação do CRM na sua equipe.
             </p>
 
             <div className="space-y-3.5">
@@ -49,6 +49,8 @@ const FAQ = () => {
                     className="rounded-2xl bg-[#F5F8FF] border border-[#DCE7FE] overflow-hidden transition-all"
                   >
                     <button
+                      type="button"
+                      aria-expanded={isOpen}
                       onClick={() => setOpenIndex(isOpen ? null : idx)}
                       className="w-full px-6 py-4 text-left flex items-center justify-between gap-4"
                     >
@@ -88,7 +90,7 @@ const FAQ = () => {
                   </span>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-white text-[#0E43FB] font-bold text-xs shadow-sm">
-                  Visão Geral em Tempo Real
+                  Visão Geral do CRM
                 </span>
               </div>
 
@@ -96,27 +98,27 @@ const FAQ = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                 <div className="bg-gradient-to-br from-[#0E43FB] to-[#008248] text-white rounded-2xl p-5 shadow-md">
                   <p className="text-[11px] opacity-90 mb-1">
-                    Vendas Diretas (0% Comissão)
+                    Leads Qualificados pela IA
                   </p>
                   <p className="text-2xl font-display font-extrabold mb-4">
-                    R$ 14.850,00
+                    +1.840 / mês
                   </p>
                   <div className="flex items-center justify-between text-[11px] opacity-95 pt-2 border-t border-white/20">
-                    <span>NODE FLUX LOJAS + IFOOD</span>
+                    <span>WHATSAPP IA 24/7</span>
                     <span className="font-bold">ATIVO</span>
                   </div>
                 </div>
 
                 <div className="bg-white text-[#0F172A] rounded-2xl p-5 shadow-sm">
                   <p className="text-[11px] text-[#5B6576] mb-1">
-                    Atendimentos IA & Licenças PIX
+                    Tempo de Resposta no Funil
                   </p>
                   <p className="text-2xl font-display font-extrabold mb-4">
-                    +1.420 / mês
+                    &lt; 5 segundos
                   </p>
                   <div className="flex items-center justify-between text-[11px] text-[#0E43FB] font-bold pt-2 border-t border-slate-100">
-                    <span>CRM IA + ECONOMIA DIGITAL</span>
-                    <span className="text-[#007D44]">100% ONLINE</span>
+                    <span>11 CONEXÕES CRM</span>
+                    <span className="text-[#007D44]">24/7 ONLINE</span>
                   </div>
                 </div>
               </div>
@@ -129,10 +131,10 @@ const FAQ = () => {
                   </span>
                   <div className="flex items-center gap-3 text-[11px] font-bold">
                     <span className="flex items-center gap-1 text-[#0E43FB]">
-                      <span className="w-2 h-2 rounded-full bg-[#0E43FB]" /> IA WhatsApp
+                      <span className="w-2 h-2 rounded-full bg-[#0E43FB]" /> IA WhatsApp 24/7
                     </span>
                     <span className="flex items-center gap-1 text-[#007D44]">
-                      <span className="w-2 h-2 rounded-full bg-[#00A859]" /> Pedidos PIX
+                      <span className="w-2 h-2 rounded-full bg-[#00A859]" /> Conversões CRM
                     </span>
                   </div>
                 </div>

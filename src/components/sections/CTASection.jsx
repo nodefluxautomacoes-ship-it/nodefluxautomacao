@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Store, KeyRound, MessageCircle } from 'lucide-react';
+import { ArrowRight, LayoutDashboard, MessageCircle, Bot } from 'lucide-react';
 
 const CTASection = () => {
   return (
@@ -21,16 +21,16 @@ const CTASection = () => {
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8">
               <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 text-white text-xs sm:text-sm font-bold mb-4">
-                <span>Nosso App & Ecossistema</span>
+                <span>Automação de WhatsApp &amp; CRM</span>
                 <span>🔥</span>
               </span>
 
               <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-display font-extrabold text-white leading-[1.15] mb-4">
-                Ative Sua Automação ou Loja Digital e Comece Seu Teste Hoje Mesmo!
+                Coloque Seu WhatsApp Para Atender, Qualificar e Vender 24/7 Hoje Mesmo!
               </h2>
 
               <p className="text-sm sm:text-base text-white/90 max-w-2xl mb-8 leading-relaxed">
-                Fale com nossa equipe no WhatsApp para ativar seu CRM com IA, criar seu catálogo Node Flux Lojas com 30 dias grátis (+iFood) ou adquirir licenças originais via PIX.
+                Agende uma demonstração gratuita com nossa equipe para ver na prática como o CRM Multicanal e o Agente de IA organizam seus atendimentos, agendam clientes e aumentam suas vendas.
               </p>
 
               <div className="flex flex-wrap items-center gap-3.5">
@@ -41,27 +41,25 @@ const CTASection = () => {
                   className="inline-flex items-center gap-2 bg-[#0F172A] hover:bg-black text-white font-bold text-sm sm:text-base px-7 py-4 rounded-full shadow-lg transition-all hover:-translate-y-0.5"
                 >
                   <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                  <span>Falar no WhatsApp Agora</span>
+                  <span>Agendar Demonstração no WhatsApp</span>
                 </a>
 
                 <a
-                  href="https://nodefluxlojas.com/conheca/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#planos"
                   className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-[#0F172A] font-bold text-sm sm:text-base px-7 py-4 rounded-full shadow-md transition-all hover:-translate-y-0.5"
                 >
-                  <Store className="w-4 h-4 text-[#0E43FB]" />
-                  <span>Node Flux Lojas (30 Dias Grátis)</span>
+                  <Bot className="w-4 h-4 text-[#0E43FB]" />
+                  <span>Ver Planos de CRM &amp; IA</span>
                 </a>
 
                 <a
-                  href="https://economiadigital.shop/"
+                  href="https://app.nodeflux.app/login"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-sm px-6 py-4 rounded-full transition-all"
                 >
-                  <KeyRound className="w-4 h-4" />
-                  <span>Economia Digital</span>
+                  <LayoutDashboard className="w-4 h-4" />
+                  <span>Acessar Painel CRM</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
@@ -72,20 +70,20 @@ const CTASection = () => {
               <div className="bg-white text-[#0F172A] rounded-[28px] p-6 shadow-2xl max-w-xs w-full">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-extrabold text-[#0E43FB] uppercase">
-                    Ecossistema Completo
+                    Implantação Guiada
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-[#E8FAF1] text-[#007D44] font-extrabold text-[11px]">
-                    PIX Ativo
+                    IA Ativa 24/7
                   </span>
                 </div>
                 <p className="text-xl font-display font-extrabold text-[#0F172A] mb-2">
                   Pronto em Minutos
                 </p>
                 <p className="text-xs text-[#5B6576] mb-4 leading-relaxed">
-                  Suporte humano passo a passo para configurar seu WhatsApp, iFood ou licença original.
+                  Suporte humano passo a passo para conectar seus canais, treinar a IA e estruturar seu funil no CRM.
                 </p>
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#0F172A]">
-                  <span>Atendimento 24/7</span>
+                  <span>11 Conexões CRM</span>
                   <span className="text-[#007D44]">★ 4.9/5.0</span>
                 </div>
               </div>

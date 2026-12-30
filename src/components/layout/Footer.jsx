@@ -1,5 +1,5 @@
 import React from 'react';
-import { Store, KeyRound, Mail, MessageCircle, QrCode, ExternalLink } from 'lucide-react';
+import { LayoutDashboard, Mail, MessageCircle, QrCode, ExternalLink } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -44,29 +44,29 @@ const Footer = () => {
             </a>
 
             <p className="text-sm text-[#5B6576] leading-relaxed mb-6 max-w-sm">
-              Automação inteligente no WhatsApp com IA 24/7, cardápio e catálogo digital integrado ao iFood (0% taxa) e licenças originais via PIX.
+              Automação de WhatsApp 24/7 com Inteligência Artificial e CRM Multicanal com até 11 conexões para qualificar leads, agendar clientes e escalar suas vendas.
             </p>
 
             {/* 2 Pill Buttons */}
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href="https://nodefluxlojas.com/conheca/"
+                href="https://wa.me/message/6XUWA2H7KYNAO1"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#0F172A] hover:bg-[#0E43FB] text-white text-xs font-bold transition-colors shadow-sm"
               >
-                <Store className="w-4 h-4" />
-                <span>Node Flux Lojas</span>
+                <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                <span>Agendar Demonstração</span>
               </a>
 
               <a
-                href="https://economiadigital.shop/"
+                href="https://app.nodeflux.app/login"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:border-[#0E43FB] text-[#0F172A] border border-[#D0DDF7] text-xs font-bold transition-colors shadow-sm"
               >
-                <KeyRound className="w-4 h-4 text-[#00A859]" />
-                <span>Economia Digital</span>
+                <LayoutDashboard className="w-4 h-4 text-[#0E43FB]" />
+                <span>Acessar Painel CRM</span>
               </a>
             </div>
           </div>
@@ -93,12 +93,12 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="#sistemas" className="hover:text-[#0E43FB] transition-colors">
-                  Sistemas & Lojas
+                <a href="#crm" className="hover:text-[#0E43FB] transition-colors">
+                  Automação &amp; CRM
                 </a>
               </li>
               <li>
-                <a href="#vitrine" className="hover:text-[#0E43FB] transition-colors">
+                <a href="#planos" className="hover:text-[#0E43FB] transition-colors">
                   Nossos Planos
                 </a>
               </li>
@@ -107,13 +107,18 @@ const Footer = () => {
                   Depoimentos
                 </a>
               </li>
+              <li>
+                <a href="#ecossistema" className="hover:text-[#0E43FB] transition-colors">
+                  Outras Soluções
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Col 3: Ecossistema & Acessos (With Split Underline Bar) */}
+          {/* Col 3: Acessos */}
           <div className="lg:col-span-2">
             <h3 className="text-lg font-display font-extrabold text-[#0F172A] mb-2">
-              Plataformas
+              Acessos
             </h3>
             <div className="flex items-center gap-1.5 mb-5">
               <span className="w-4 h-0.5 bg-[#0E43FB] rounded-full" />
@@ -128,37 +133,7 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="hover:text-[#0E43FB] transition-colors inline-flex items-center gap-1"
                 >
-                  Login CRM IA <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://nodefluxlojas.com/login"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#0E43FB] transition-colors inline-flex items-center gap-1"
-                >
-                  Login Lojista <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://nodefluxlojas.com/conheca/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#0E43FB] transition-colors inline-flex items-center gap-1"
-                >
-                  Catálogo + iFood <ExternalLink className="w-3 h-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://economiadigital.shop/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#0E43FB] transition-colors inline-flex items-center gap-1"
-                >
-                  Licenças no PIX <ExternalLink className="w-3 h-3" />
+                  Login Painel CRM <ExternalLink className="w-3 h-3" />
                 </a>
               </li>
               <li>
@@ -169,6 +144,36 @@ const Footer = () => {
                   className="hover:text-[#0E43FB] transition-colors"
                 >
                   Vídeo Demonstrativo
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/message/6XUWA2H7KYNAO1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#0E43FB] transition-colors inline-flex items-center gap-1"
+                >
+                  Falar com Especialista <ExternalLink className="w-3 h-3" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://nodefluxlojas.com/conheca/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#0E43FB] transition-colors text-xs text-[#5B6576]/85 inline-flex items-center gap-1"
+                >
+                  Node Flux Lojas <ExternalLink className="w-3 h-3" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://economiadigital.shop/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#0E43FB] transition-colors text-xs text-[#5B6576]/85 inline-flex items-center gap-1"
+                >
+                  Economia Digital <ExternalLink className="w-3 h-3" />
                 </a>
               </li>
             </ul>

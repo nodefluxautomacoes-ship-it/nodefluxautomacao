@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, ChevronDown, Store, KeyRound } from 'lucide-react';
+import { Menu, X, ArrowRight, ChevronDown } from 'lucide-react';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -16,8 +16,8 @@ const Header = () => {
   const navLinks = [
     { name: 'Início', href: '#' },
     { name: 'Como Funciona', href: '#solucoes', hasChevron: true },
-    { name: 'Sistemas & Lojas', href: '#sistemas', hasChevron: true },
-    { name: 'Planos', href: '#vitrine', hasChevron: true },
+    { name: 'Automação & CRM', href: '#crm', hasChevron: true },
+    { name: 'Planos', href: '#planos', hasChevron: true },
     { name: 'Depoimentos', href: '#depoimentos' },
     { name: 'FAQ', href: '#faq' },
   ];
@@ -79,25 +79,15 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* Right: Ecosystem Quick Link + Rounded Pill CTA */}
+          {/* Right: CRM Login + Primary Demo CTA */}
           <div className="hidden md:flex items-center gap-3 shrink-0">
-            <a
-              href="https://nodefluxlojas.com/conheca/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/85 hover:bg-white border border-[#D5E3FC] text-xs font-bold text-[#0E43FB] shadow-sm transition-all whitespace-nowrap"
-            >
-              <Store className="w-3.5 h-3.5 shrink-0" />
-              Node Flux Lojas
-            </a>
-
             <a
               href="https://app.nodeflux.app/login"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-bold text-[#0F172A] hover:text-[#0E43FB] px-1.5 transition-colors whitespace-nowrap"
+              className="text-sm font-bold text-[#0F172A] hover:text-[#0E43FB] px-2 transition-colors whitespace-nowrap"
             >
-              Entrar
+              Acessar CRM
             </a>
 
             <a
@@ -106,7 +96,7 @@ const Header = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#0E43FB] hover:bg-[#0832C9] text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-lg shadow-[#0E43FB]/25 transition-all hover:-translate-y-0.5 whitespace-nowrap"
             >
-              <span>Começar Agora</span>
+              <span>Agendar Demonstração</span>
               <ArrowRight className="w-4 h-4 shrink-0" />
             </a>
           </div>
@@ -136,26 +126,14 @@ const Header = () => {
               </a>
             ))}
 
-            <div className="grid grid-cols-2 gap-2 pt-2 mt-1 border-t border-slate-100">
-              <a
-                href="https://nodefluxlojas.com/conheca/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#F5F8FF] text-[#0E43FB] border border-[#D5E3FC] font-bold text-xs"
-              >
-                <Store className="w-3.5 h-3.5" />
-                Node Flux Lojas
-              </a>
-              <a
-                href="https://economiadigital.shop/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#E8FAF1] text-[#007D44] border border-[#A7EBC8] font-bold text-xs"
-              >
-                <KeyRound className="w-3.5 h-3.5" />
-                Economia Digital
-              </a>
-            </div>
+            <a
+              href="#ecossistema"
+              className="text-[#5B6576] hover:text-[#0E43FB] font-semibold py-2 px-3.5 rounded-xl text-xs transition-colors flex items-center justify-between border-t border-slate-100 mt-1 pt-3"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <span>Outros Produtos</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#5B6576]" />
+            </a>
 
             <div className="flex flex-col gap-2 pt-2">
               <a
@@ -173,7 +151,7 @@ const Header = () => {
                 className="bg-[#0E43FB] hover:bg-[#0832C9] text-white text-center font-bold py-3 rounded-full text-sm shadow-md shadow-[#0E43FB]/25 flex items-center justify-center gap-2 transition-colors"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                <span>Falar com Especialista</span>
+                <span>Agendar Demonstração no WhatsApp</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>

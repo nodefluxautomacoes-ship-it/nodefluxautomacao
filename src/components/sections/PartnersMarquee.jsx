@@ -11,8 +11,7 @@ import {
   UserCheck,
   MessageSquare,
   Network,
-  Store,
-  KeyRound,
+  Sparkles,
 } from 'lucide-react';
 
 const crmConnections = [
@@ -51,7 +50,7 @@ const PartnersMarquee = () => {
             return (
               <a
                 key={idx}
-                href="#sistemas"
+                href="#crm"
                 className="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#F5F8FF] hover:bg-white border border-[#DCE7FE] hover:border-[#0E43FB]/40 shadow-sm transition-all hover:-translate-y-0.5"
               >
                 <span className={`w-7 h-7 rounded-xl ${conn.bg} ${conn.color} flex items-center justify-center shrink-0`}>
@@ -64,25 +63,13 @@ const PartnersMarquee = () => {
             );
           })}
 
-          {/* Plus Ecosystem Links */}
+          {/* Plus AI & API Highlight Pill */}
           <a
-            href="https://nodefluxlojas.com/conheca/"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#crm"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#E8F0FF] hover:bg-[#0E43FB] text-[#0E43FB] hover:text-white font-display font-extrabold text-xs sm:text-sm transition-all"
           >
-            <Store className="w-4 h-4" />
-            <span>Node Flux Lojas (+iFood)</span>
-          </a>
-
-          <a
-            href="https://economiadigital.shop/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#E8FAF1] hover:bg-[#00A859] text-[#007D44] hover:text-white font-display font-extrabold text-xs sm:text-sm transition-all"
-          >
-            <KeyRound className="w-4 h-4" />
-            <span>Economia Digital (PIX)</span>
+            <Sparkles className="w-4 h-4" />
+            <span>Agentes OpenAI + API &amp; Webhooks</span>
           </a>
         </div>
       </div>

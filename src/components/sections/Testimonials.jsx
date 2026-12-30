@@ -11,17 +11,17 @@ const testimonials = [
   },
   {
     name: 'Camila & Marcos',
-    role: 'Proprietários • Sabor & Brasa Delivery',
+    role: 'Diretoria Comercial • Grupo VendasPro',
     initials: 'CM',
     bg: 'bg-[#0F172A]',
-    text: 'Com o Node Flux Lojas integrado ao iFood, recebemos tudo na mesma tela e migramos os clientes recorrentes para o nosso link próprio com 0% de taxa!',
+    text: 'Colocamos 6 vendedores atendendo no mesmo número de WhatsApp com o Funil Kanban do CRM. Paramos de perder mensagens e dobramos nossa taxa de conversão!',
   },
   {
     name: 'Juliana Paiva',
-    role: 'Gestora de TI • Escritório Contábil',
+    role: 'Sócia-Gestora • Escritório Contábil',
     initials: 'JP',
     bg: 'bg-[#00A859]',
-    text: 'Equipamos todos os computadores do escritório com Windows 11 Pro e Office 365 pela parceira Economia Digital. Pagamento via PIX e ativação na hora.',
+    text: 'Centralizamos WhatsApp, Instagram e WebChat no mesmo painel do CRM. A triagem automática economiza horas da nossa equipe todos os dias.',
   },
 ];
 
@@ -45,7 +45,7 @@ const Testimonials = () => {
           {/* 3 White Testimonial Cards */}
           <div className="flex md:grid md:grid-cols-3 gap-6 overflow-x-auto md:overflow-visible pb-4 md:pb-0 snap-x snap-mandatory">
             {testimonials.map((t, idx) => (
-              <div
+              <article
                 key={idx}
                 className="min-w-[85vw] sm:min-w-[340px] md:min-w-0 snap-center bg-white rounded-[28px] p-7 sm:p-8 shadow-[0_12px_40px_rgba(15,23,42,0.05)] relative flex flex-col justify-between"
               >
@@ -95,7 +95,7 @@ const Testimonials = () => {
                     strokeWidth="2"
                   />
                 </svg>
-              </div>
+              </article>
             ))}
           </div>
         </div>

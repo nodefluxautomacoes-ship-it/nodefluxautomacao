@@ -2,10 +2,10 @@ import React from 'react';
 import {
   Bot,
   CalendarCheck,
-  Store,
-  KeyRound,
   MessageSquare,
-  QrCode,
+  Zap,
+  Share2,
+  Users,
   ArrowRight,
   Check,
 } from 'lucide-react';
@@ -13,20 +13,20 @@ import {
 const steps = [
   {
     step: 'PASSO - 01',
-    title: 'Escolha sua Solução',
-    desc: 'Selecione entre o CRM WhatsApp com IA, o Catálogo Node Flux Lojas (+iFood) ou Licenças Originais.',
+    title: 'Conecte Seu WhatsApp e Canais',
+    desc: 'Integre seu número atual via QR Code ou API Oficial, junto com Instagram, Facebook, Telegram e WebChat em minutos.',
     position: 'bottom',
   },
   {
     step: 'PASSO - 02',
-    title: 'Ativação Rápida & Guiada',
-    desc: 'Conecte seu WhatsApp via QR Code, cadastre seus produtos ou receba sua licença original na hora via PIX.',
+    title: 'Ative a IA & Estruture o Funil',
+    desc: 'Treinamos seu Agente de IA com as informações do seu negócio e organizamos setores, atendentes e etapas do Kanban.',
     position: 'top',
   },
   {
     step: 'PASSO - 03',
-    title: 'Venda no Piloto Automático',
-    desc: 'Sua empresa passa a atender 24h por dia, agendar horários e receber pedidos com 0% de comissão.',
+    title: 'Atenda, Agende e Escale 24/7',
+    desc: 'A IA responde na hora, qualifica leads, agenda horários sozinha e entrega oportunidades prontas para sua equipe fechar.',
     position: 'bottom',
   },
 ];
@@ -34,53 +34,51 @@ const steps = [
 const leftFeatures = [
   {
     icon: Bot,
-    title: 'Agentes de IA no WhatsApp 24/7',
-    desc: 'Atendimento humanizado que tira dúvidas, qualifica clientes e fecha vendas sozinho dia e noite.',
-    href: '#sistemas',
-  },
-  {
-    icon: CalendarCheck,
-    title: 'Gestão & Agenda para Clínicas',
-    desc: 'Marcação automática de consultas e exames com lembretes no WhatsApp que reduzem faltas em 70%.',
-    href: '#sistemas',
+    title: 'Agentes de IA Humanizados 24/7',
+    desc: 'Entende texto e áudio, tira dúvidas técnicas, contorna objeções e conduz o cliente até o fechamento dia e noite.',
+    href: '#crm',
   },
   {
     icon: MessageSquare,
-    title: 'CRM Multiatendimento',
-    desc: 'Vários atendentes no mesmo número de WhatsApp com funil Kanban, etiquetas e relatórios completos.',
-    href: '#sistemas',
+    title: 'CRM Multiatendimento & Kanban',
+    desc: 'Coloque toda a sua equipe no mesmo número de WhatsApp com distribuição por setores, etiquetas e funil visual.',
+    href: '#crm',
+  },
+  {
+    icon: Zap,
+    title: 'Qualificação & Follow-up Automático',
+    desc: 'Identifique quem está pronto para comprar e reative orçamentos parados sem depender de controle manual em planilhas.',
+    href: '#crm',
   },
 ];
 
 const rightFeatures = [
   {
-    icon: Store,
-    title: 'Node Flux Lojas + Integração iFood',
-    desc: 'Cardápio e catálogo digital próprio com 0% de taxa por venda e painel único integrado ao iFood.',
-    href: 'https://nodefluxlojas.com/conheca/',
-    external: true,
+    icon: CalendarCheck,
+    title: 'Agendamentos & Lembretes Anti-Falta',
+    desc: 'Marcação automática de consultas, reuniões e visitas no WhatsApp com confirmações que reduzem faltas em até 70%.',
+    href: '#crm',
   },
   {
-    icon: KeyRound,
-    title: 'Licenças Originais & IA (Economia Digital)',
-    desc: 'Windows 10/11 Pro, Pacote Office 365, ChatGPT Plus, Canva Pro e n8n com desconto no PIX.',
-    href: 'https://economiadigital.shop/',
-    external: true,
+    icon: Share2,
+    title: 'Disparos Segmentados & Integrações',
+    desc: 'Envie campanhas por etiqueta do CRM e conecte ERPs, sistemas internos, n8n e Webhooks via API aberta.',
+    href: '#crm',
   },
   {
-    icon: QrCode,
-    title: 'Checkout PIX & Suporte Humano',
-    desc: 'Liberação imediata após o pagamento e suporte técnico passo a passo no WhatsApp para sua equipe.',
+    icon: Users,
+    title: 'Métricas de Equipe & Transbordo Suave',
+    desc: 'Quando o humano assume, a IA entrega o resumo completo da conversa. Acompanhe produtividade e vendas em tempo real.',
     href: 'https://wa.me/message/6XUWA2H7KYNAO1',
     external: true,
   },
 ];
 
 const stats = [
-  { value: '24/7', label: 'Atendimento Inteligente com IA no WhatsApp' },
-  { value: '0%', label: 'Taxa de Comissão por Pedido no Node Flux Lojas' },
-  { value: '+15k', label: 'Atendimentos, Agendamentos e Pedidos Gerados' },
-  { value: '100%', label: 'Liberação Rápida & Desconto Especial no PIX' },
+  { value: '24/7', label: 'Atendimento Automático com IA no WhatsApp Sem Filas' },
+  { value: '< 5s', label: 'Tempo Médio de Resposta Para Não Perder Nenhum Lead' },
+  { value: '11', label: 'Canais de Atendimento Centralizados no Mesmo CRM' },
+  { value: '+70%', label: 'Economia de Tempo da Equipe e Redução de Faltas' },
 ];
 
 const FeaturesGrid = () => {
@@ -90,11 +88,11 @@ const FeaturesGrid = () => {
         {/* PART 1: "HOW IT WORK" 3-STEP BRAND WAVE */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="niotech-pill mb-4">
-            <span>Como Funciona</span>
+            <span>Fluxo de Automação</span>
             <span>🔥</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-display font-extrabold text-[#0F172A] leading-[1.15]">
-            Coloque Sua Operação Para Gerenciar Tudo Por Você!
+            Como Sua Empresa Economiza Tempo e Vende Mais Todos os Dias
           </h2>
         </div>
 
@@ -144,11 +142,11 @@ const FeaturesGrid = () => {
         {/* PART 2: 6 FEATURES + CENTER VISUAL */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="niotech-pill mb-4">
-            <span>O Que Oferecemos</span>
+            <span>CRM &amp; Inteligência Artificial</span>
             <span>🔥</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-display font-extrabold text-[#0F172A] leading-[1.15]">
-            Nossas Soluções São Perfeitas Para Lojas, Clínicas e Empresas
+            Tudo o Que Sua Operação Comercial Precisa em uma Única Plataforma
           </h2>
         </div>
 
@@ -179,63 +177,60 @@ const FeaturesGrid = () => {
             })}
           </div>
 
-          {/* Center Visual: Concentric Ice-Blue Circle + Dual App Cards */}
+          {/* Center Visual: Concentric Ice-Blue Circle + Dual CRM & IA App Cards */}
           <div className="lg:col-span-4 flex items-center justify-center py-4">
             <div className="relative w-[300px] h-[300px] sm:w-[340px] sm:h-[340px] rounded-full bg-[#E8F0FF] border border-[#C4D8FF] flex items-center justify-center">
-              {/* Back Tilted Card: Node Flux Lojas + iFood */}
+              {/* Back Tilted Card: Automação IA 24/7 */}
               <div className="w-48 bg-[#0F172A] text-white rounded-3xl p-4 shadow-xl transform -rotate-12 -translate-x-8 translate-y-4 border-4 border-white">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[10px] font-bold text-[#2FE48E]">
-                    NODE FLUX LOJAS
-                  </span>
-                  <span className="text-[9px] bg-[#EA1D2C] px-1.5 py-0.5 rounded font-bold">
-                    +iFood
+                    AUTOMAÇÃO IA 24/7
                   </span>
                 </div>
                 <p className="text-lg font-display font-extrabold mb-1">
-                  0% Comissão
+                  Zero Fila
                 </p>
                 <p className="text-[10px] text-white/75 mb-3">
-                  Catálogo Próprio + Delivery no WhatsApp
+                  Resposta Imediata + Qualificação de Leads
                 </p>
                 <div className="space-y-1.5 text-[10px]">
                   <div className="bg-white/10 rounded-lg px-2 py-1 flex justify-between">
-                    <span>Pedido #4892</span>
-                    <span className="text-[#2FE48E] font-bold">PIX OK</span>
+                    <span>Tempo de Resposta</span>
+                    <span className="text-[#2FE48E] font-bold">&lt; 5s</span>
                   </div>
                   <div className="bg-white/10 rounded-lg px-2 py-1 flex justify-between">
-                    <span>Frete por KM</span>
+                    <span>Áudio &amp; Texto</span>
                     <span className="text-[#2FE48E] font-bold">Ativo</span>
                   </div>
                 </div>
               </div>
 
-              {/* Front Tilted Card: CRM IA + Economia Digital */}
+              {/* Front Tilted Card: CRM Multicanal */}
               <div className="w-52 bg-white text-[#0F172A] rounded-3xl p-4 shadow-2xl transform rotate-6 translate-x-6 -translate-y-3 border-4 border-[#0F172A]">
                 <div className="bg-gradient-to-r from-[#0E43FB] to-[#008248] text-white rounded-xl p-2.5 mb-2.5">
-                  <p className="text-[10px] opacity-90">Conversão IA 24/7</p>
+                  <p className="text-[10px] opacity-90">CRM MULTICANAL</p>
                   <p className="text-base font-display font-extrabold">
-                    +92% Agilidade
+                    +3x Conversão
                   </p>
                 </div>
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0F172A]">
-                    <span className="w-4 h-4 rounded-full bg-[#00A859] text-white flex items-center justify-center">
+                    <span className="w-4 h-4 rounded-full bg-[#00A859] text-white flex items-center justify-center shrink-0">
                       <Check className="w-2.5 h-2.5 stroke-[3]" />
                     </span>
-                    WhatsApp IA Oficial
+                    Vários Atendentes em 1 Número
                   </div>
                   <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0F172A]">
-                    <span className="w-4 h-4 rounded-full bg-[#00A859] text-white flex items-center justify-center">
+                    <span className="w-4 h-4 rounded-full bg-[#00A859] text-white flex items-center justify-center shrink-0">
                       <Check className="w-2.5 h-2.5 stroke-[3]" />
                     </span>
-                    Catálogo + iFood
+                    Funil Kanban &amp; Agendamentos
                   </div>
                   <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#0F172A]">
-                    <span className="w-4 h-4 rounded-full bg-[#00A859] text-white flex items-center justify-center">
+                    <span className="w-4 h-4 rounded-full bg-[#00A859] text-white flex items-center justify-center shrink-0">
                       <Check className="w-2.5 h-2.5 stroke-[3]" />
                     </span>
-                    Windows, Office & IA
+                    11 Canais + Transbordo Humano
                   </div>
                 </div>
               </div>
